@@ -1,5 +1,0 @@
-{
-  "buildCommand": "echo 'Your Pets — static HTML'",
-  "outputDirectory": ".",
-  "public": true
-}
