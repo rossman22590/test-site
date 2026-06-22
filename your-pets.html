@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Your Pets is a luxury pet boutique with curated nutrition, grooming rituals, furniture, accessories, and private membership care." />
+  <title>Your Pets — Luxury Pet Boutique</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /*
+      Your Pets — luxury pet boutique landing page
+      Pure HTML + CSS. Real stock photography + CSS-only micro-interactions.
+    */
+
+    :root {
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+      --text-3xl: clamp(2.8rem, 1.3rem + 4.5vw, 6.4rem);
+      --text-hero: clamp(4.2rem, 1.2rem + 8.7vw, 10.8rem);
+
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+      --space-20: 5rem;
+      --space-24: 6rem;
+      --space-32: 8rem;
+
+      --cream-50: #fffdf8;
+      --cream-100: #fbf6eb;
+      --cream-200: #f0e7d8;
+      --cream-300: #dfcfb8;
+      --taupe: #a68f78;
+      --taupe-dark: #756757;
+      --ink: #241f1a;
+      --ink-soft: #63584e;
+      --forest: #113d2c;
+      --forest-deep: #09251b;
+      --brass: #b9932d;
+      --brass-2: #e5ca83;
+      --rosewood: #6c4036;
+      --sage: #879478;
+      --border: rgba(36, 31, 26, 0.12);
+      --border-strong: rgba(36, 31, 26, 0.2);
+
+      --bg: var(--cream-100);
+      --surface: var(--cream-50);
+      --surface-2: var(--cream-200);
+      --text: var(--ink);
+      --muted: var(--ink-soft);
+      --faint: var(--taupe-dark);
+      --inverse: var(--cream-50);
+
+      --radius-sm: 0.55rem;
+      --radius-md: 0.95rem;
+      --radius-lg: 1.45rem;
+      --radius-xl: 2.25rem;
+      --radius-xxl: 3.25rem;
+      --radius-full: 999px;
+      --shadow-soft: 0 1px 2px rgba(44, 35, 24, 0.06), 0 12px 30px rgba(44, 35, 24, 0.055);
+      --shadow-lift: 0 18px 50px rgba(44, 35, 24, 0.13), 0 4px 14px rgba(44, 35, 24, 0.08);
+      --shadow-drama: 0 44px 110px rgba(44, 35, 24, 0.22), 0 12px 28px rgba(44, 35, 24, 0.12);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --transition: 240ms var(--ease);
+      --content-wide: 1240px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--space-24);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      background: var(--bg);
+    }
+
+    body {
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% -10%, rgba(185, 147, 45, 0.17), transparent 26rem),
+        radial-gradient(circle at 92% 8%, rgba(17, 61, 44, 0.10), transparent 28rem),
+        linear-gradient(135deg, var(--cream-100) 0%, #f8f0e2 42%, #f4eadb 100%);
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.32;
+      background-image:
+        linear-gradient(rgba(36, 31, 26, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(36, 31, 26, 0.03) 1px, transparent 1px);
+      background-size: 4.5rem 4.5rem;
+      mask-image: linear-gradient(to bottom, black, transparent 80%);
+    }
+
+    img, picture { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, summary { font: inherit; }
+    summary { cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+
+    :focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 4px;
+      border-radius: var(--radius-sm);
+    }
+
+    ::selection { background: rgba(185, 147, 45, 0.26); }
+
+    .skip-link {
+      position: fixed;
+      top: var(--space-4);
+      left: var(--space-4);
+      z-index: 1000;
+      transform: translateY(-150%);
+      padding: var(--space-3) var(--space-5);
+      border-radius: var(--radius-full);
+      color: var(--inverse);
+      background: var(--forest);
+      transition: transform var(--transition);
+    }
+
+    .skip-link:focus { transform: translateY(0); }
+
+    .container {
+      width: min(calc(100% - var(--space-8)), var(--content-wide));
+      margin-inline: auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-3);
+      color: var(--faint);
+      font-size: var(--text-xs);
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 3rem;
+      height: 1px;
+      background: linear-gradient(90deg, var(--brass), transparent);
+      transform-origin: left;
+      transition: transform 520ms var(--ease);
+    }
+
+    section:hover .eyebrow::before { transform: scaleX(1.55); }
+
+    .section-heading {
+      max-width: 820px;
+      margin-top: var(--space-5);
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+    }
+
+    .section-copy {
+      max-width: 650px;
+      margin-top: var(--space-5);
+      color: var(--muted);
+    }
+
+    .btn {
+      position: relative;
+      isolation: isolate;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-3);
+      min-height: 3.25rem;
+      padding: var(--space-3) var(--space-7, 1.75rem);
+      border: 1px solid transparent;
+      border-radius: var(--radius-full);
+      font-size: var(--text-sm);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), color var(--transition), border-color var(--transition);
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: 0;
+      transform: translateX(-55%) skewX(-18deg);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.38), transparent);
+      transition: transform 720ms var(--ease), opacity var(--transition);
+    }
+
+    .btn:hover::before { opacity: 1; transform: translateX(75%) skewX(-18deg); }
+    .btn:hover { transform: translateY(-3px); }
+    .btn:active { transform: translateY(0) scale(0.985); }
+
+    .btn-primary {
+      color: var(--inverse);
+      background: var(--forest);
+      box-shadow: 0 18px 34px rgba(17, 61, 44, 0.22);
+    }
+
+    .btn-primary:hover { background: var(--forest-deep); box-shadow: 0 24px 45px rgba(17, 61, 44, 0.30); }
+
+    .btn-ghost {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: rgba(255, 253, 248, 0.52);
+      backdrop-filter: blur(16px);
+    }
+
+    .btn-ghost:hover { border-color: rgba(185, 147, 45, 0.42); box-shadow: var(--shadow-soft); }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--r, 0deg)); }
+      50% { transform: translate3d(0, -12px, 0) rotate(calc(var(--r, 0deg) + 0.6deg)); }
+    }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      animation: reveal both;
+      animation-timeline: view();
+      animation-range: entry 8% cover 28%;
+    }
+
+    /* Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+      background: rgba(251, 246, 235, 0.78);
+      backdrop-filter: blur(24px) saturate(1.22);
+    }
+
+    .nav {
+      min-height: 5.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-5);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-3);
+      min-height: 3rem;
+      font-family: var(--font-display);
+      font-size: 1.42rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+
+    .brand-mark {
+      position: relative;
+      width: 2.2rem;
+      height: 2.2rem;
+      border: 1.5px solid var(--forest);
+      border-radius: 50% 50% 45% 45%;
+      transition: transform 380ms var(--ease), border-color var(--transition), background var(--transition);
+    }
+
+    .brand-mark::before,
+    .brand-mark::after {
+      content: '';
+      position: absolute;
+      top: 0.78rem;
+      width: 0.42rem;
+      height: 0.42rem;
+      border-radius: 50%;
+      background: var(--forest);
+      box-shadow: 0 0.55rem 0 -0.14rem var(--forest);
+      transition: transform 380ms var(--ease), background var(--transition);
+    }
+
+    .brand-mark::before { left: 0.56rem; }
+    .brand-mark::after { right: 0.56rem; }
+
+    .brand:hover .brand-mark { transform: rotate(-7deg) scale(1.06); background: rgba(185, 147, 45, 0.08); border-color: var(--brass); }
+    .brand:hover .brand-mark::before { transform: translateY(-2px); background: var(--brass); }
+    .brand:hover .brand-mark::after { transform: translateY(2px); background: var(--brass); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(var(--space-4), 3vw, var(--space-8));
+      color: var(--muted);
+      font-size: var(--text-sm);
+      font-weight: 650;
+    }
+
+    .nav-links a {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 3rem;
+      transition: color var(--transition), transform var(--transition);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: 0.55rem;
+      width: 100%;
+      height: 1px;
+      transform: translateX(-50%) scaleX(0);
+      transform-origin: center;
+      background: var(--brass);
+      transition: transform 320ms var(--ease);
+    }
+
+    .nav-links a:hover { color: var(--text); transform: translateY(-1px); }
+    .nav-links a:hover::after { transform: translateX(-50%) scaleX(1); }
+
+    .nav-actions { display: flex; align-items: center; gap: var(--space-3); }
+    .mobile-nav { display: none; position: relative; }
+
+    .mobile-nav-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 3rem;
+      height: 3rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-full);
+      background: rgba(255, 253, 248, 0.54);
+      backdrop-filter: blur(16px);
+      transition: transform var(--transition), border-color var(--transition), background var(--transition);
+    }
+
+    .mobile-nav-toggle:hover { transform: translateY(-2px); border-color: rgba(185, 147, 45, 0.42); }
+
+    .menu-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+
+    .menu-lines,
+    .menu-lines::before,
+    .menu-lines::after {
+      content: '';
+      display: block;
+      width: 1.15rem;
+      height: 1.5px;
+      border-radius: var(--radius-full);
+      background: var(--text);
+      transition: transform var(--transition), opacity var(--transition);
+    }
+
+    .menu-lines { position: relative; }
+    .menu-lines::before { position: absolute; top: -0.42rem; }
+    .menu-lines::after { position: absolute; top: 0.42rem; }
+    .mobile-nav[open] .menu-lines { transform: rotate(45deg); }
+    .mobile-nav[open] .menu-lines::before { top: 0; opacity: 0; }
+    .mobile-nav[open] .menu-lines::after { top: 0; transform: rotate(90deg); }
+
+    .mobile-nav-panel {
+      position: absolute;
+      right: 0;
+      top: calc(100% + var(--space-4));
+      min-width: 16rem;
+      display: grid;
+      gap: var(--space-1);
+      padding: var(--space-4);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: rgba(255, 253, 248, 0.94);
+      box-shadow: var(--shadow-drama);
+      backdrop-filter: blur(24px) saturate(1.2);
+      transform-origin: top right;
+      animation: menuOpen 260ms var(--ease) both;
+    }
+
+    @keyframes menuOpen { from { opacity: 0; transform: translateY(-8px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    .mobile-nav-panel a { padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); color: var(--text); font-size: var(--text-sm); font-weight: 650; }
+    .mobile-nav-panel a:not(.btn):hover { background: var(--surface-2); }
+    .mobile-nav-panel .btn { margin-top: var(--space-2); width: 100%; }
+
+    /* Hero */
+    .hero {
+      min-height: calc(100vh - 5.25rem);
+      display: grid;
+      align-items: center;
+      padding-block: clamp(var(--space-14, 3.5rem), 8vw, var(--space-24));
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.96fr) minmax(360px, 0.88fr);
+      align-items: center;
+      gap: clamp(var(--space-10), 7vw, var(--space-20));
+    }
+
+    .hero-copy { position: relative; z-index: 2; }
+
+    .hero h1 {
+      margin-top: var(--space-5);
+      max-width: 860px;
+      font-family: var(--font-display);
+      font-size: var(--text-hero);
+      font-weight: 600;
+      line-height: 0.86;
+      letter-spacing: -0.07em;
+    }
+
+    .hero h1 em {
+      display: block;
+      color: var(--taupe-dark);
+      font-style: italic;
+      font-weight: 500;
+      transform: translateX(clamp(0rem, 6vw, 5.5rem));
+    }
+
+    .hero-subhead {
+      max-width: 650px;
+      margin-top: var(--space-8);
+      color: var(--muted);
+      font-size: var(--text-lg);
+      line-height: 1.52;
+    }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-10); }
+
+    .hero-proof {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin-top: var(--space-8);
+      list-style: none;
+    }
+
+    .hero-proof li {
+      position: relative;
+      padding: var(--space-2) var(--space-4);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-full);
+      color: var(--faint);
+      background: rgba(255, 253, 248, 0.42);
+      font-size: var(--text-xs);
+      font-weight: 750;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      overflow: hidden;
+      transition: transform var(--transition), border-color var(--transition), color var(--transition);
+    }
+
+    .hero-proof li:hover { transform: translateY(-3px); border-color: rgba(185,147,45,0.42); color: var(--text); }
+
+    .hero-gallery {
+      position: relative;
+      min-height: 690px;
+      perspective: 1400px;
+    }
+
+    .photo-frame {
+      position: absolute;
+      overflow: hidden;
+      border: 1px solid rgba(255, 253, 248, 0.6);
+      background: var(--surface);
+      box-shadow: var(--shadow-drama);
+      transition: transform 700ms var(--ease), box-shadow var(--transition), filter var(--transition);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(0.9) contrast(1.02) sepia(0.06);
+      transition: transform 900ms var(--ease), filter var(--transition);
+    }
+
+    .photo-frame:hover { box-shadow: 0 58px 130px rgba(44,35,24,0.28); filter: saturate(1.03); }
+    .photo-frame:hover img { transform: scale(1.065); filter: saturate(1.02) contrast(1.04); }
+
+    .photo-frame.main {
+      inset: 0 0 0 11%;
+      border-radius: 46% 46% var(--radius-xxl) var(--radius-xxl);
+      --r: 1.2deg;
+      animation: floatSlow 9s ease-in-out infinite;
+    }
+
+    .photo-frame.side {
+      left: 0;
+      bottom: 8%;
+      width: 42%;
+      height: 38%;
+      border-radius: var(--radius-xl);
+      --r: -3deg;
+      transform: rotate(-3deg);
+      animation: floatSlow 8s ease-in-out 0.8s infinite;
+    }
+
+    .photo-frame.detail {
+      right: -4%;
+      top: 12%;
+      width: 36%;
+      height: 28%;
+      border-radius: var(--radius-xl);
+      --r: 4deg;
+      transform: rotate(4deg);
+      animation: floatSlow 7.5s ease-in-out 0.3s infinite;
+    }
+
+    .gallery-tag {
+      position: absolute;
+      z-index: 4;
+      right: 2%;
+      bottom: 11%;
+      display: grid;
+      gap: var(--space-1);
+      min-width: 13rem;
+      padding: var(--space-4) var(--space-5);
+      border: 1px solid rgba(255,253,248,0.72);
+      border-radius: var(--radius-lg);
+      background: rgba(255, 253, 248, 0.78);
+      box-shadow: var(--shadow-lift);
+      backdrop-filter: blur(18px) saturate(1.14);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .gallery-tag:hover { transform: translateY(-6px) rotate(1deg); box-shadow: var(--shadow-drama); }
+    .gallery-tag strong { font-family: var(--font-display); font-size: 1.26rem; line-height: 1.05; }
+    .gallery-tag span { color: var(--muted); font-size: var(--text-xs); }
+
+    .scroll-cue {
+      position: absolute;
+      left: 50%;
+      bottom: var(--space-6);
+      display: grid;
+      justify-items: center;
+      gap: var(--space-2);
+      color: var(--faint);
+      font-size: var(--text-xs);
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      transform: translateX(-50%);
+    }
+
+    .scroll-cue::after {
+      content: '';
+      width: 1px;
+      height: 3rem;
+      background: linear-gradient(var(--brass), transparent);
+      animation: cuePulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes cuePulse { 0%,100% { transform: scaleY(0.7); opacity: 0.45; } 50% { transform: scaleY(1); opacity: 1; } }
+
+    /* Editorial strip */
+    .atelier-strip {
+      overflow: hidden;
+      border-block: 1px solid var(--border);
+      background: rgba(255, 253, 248, 0.42);
+    }
+
+    .ticker {
+      display: flex;
+      width: max-content;
+      animation: marquee 32s linear infinite;
+    }
+
+    .ticker span {
+      padding: var(--space-4) var(--space-8);
+      color: var(--faint);
+      font-size: var(--text-xs);
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .atelier-strip:hover .ticker { animation-play-state: paused; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    /* Featured categories */
+    .categories { padding-block: clamp(var(--space-20), 10vw, var(--space-32)); }
+
+    .section-top {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(260px, 0.48fr);
+      align-items: end;
+      gap: var(--space-10);
+      margin-bottom: var(--space-12);
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      grid-auto-rows: minmax(310px, auto);
+      gap: var(--space-5);
+    }
+
+    .category-card {
+      position: relative;
+      min-height: 330px;
+      overflow: hidden;
+      display: grid;
+      align-content: end;
+      padding: var(--space-7, 1.75rem);
+      border: 1px solid rgba(255,253,248,0.6);
+      border-radius: var(--radius-xl);
+      color: var(--inverse);
+      background: var(--forest);
+      box-shadow: var(--shadow-soft);
+      isolation: isolate;
+      transition: transform 520ms var(--ease), box-shadow var(--transition), filter var(--transition);
+    }
+
+    .category-card:nth-child(1) { grid-row: span 2; min-height: 665px; }
+
+    .category-card img {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(0.82) contrast(1.05);
+      transition: transform 900ms var(--ease), filter var(--transition);
+    }
+
+    .category-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(180deg, rgba(9,37,27,0.04), rgba(9,37,27,0.62) 58%, rgba(9,37,27,0.86)),
+        radial-gradient(circle at 10% 10%, rgba(185,147,45,0.24), transparent 18rem);
+      transition: opacity var(--transition);
+    }
+
+    .category-card::after {
+      content: '';
+      position: absolute;
+      left: var(--space-6);
+      right: var(--space-6);
+      bottom: var(--space-6);
+      height: 1px;
+      background: rgba(255,253,248,0.34);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 520ms var(--ease);
+    }
+
+    .category-grid:has(.category-card:hover) .category-card:not(:hover) { filter: saturate(0.75) brightness(0.92); }
+    .category-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-drama); }
+    .category-card:hover img { transform: scale(1.085); filter: saturate(1.02) contrast(1.04); }
+    .category-card:hover::after { transform: scaleX(1); }
+
+    .category-kicker {
+      color: var(--brass-2);
+      font-size: var(--text-xs);
+      font-weight: 850;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .category-card h3 {
+      max-width: 13ch;
+      margin-top: var(--space-3);
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+    }
+
+    .category-card p {
+      max-width: 38ch;
+      margin-top: var(--space-4);
+      color: rgba(255,253,248,0.78);
+      transform: translateY(0.35rem);
+      transition: transform var(--transition), opacity var(--transition);
+    }
+
+    .category-card:hover p { transform: translateY(0); opacity: 1; }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      width: max-content;
+      margin-top: var(--space-6);
+      color: var(--cream-50);
+      font-size: var(--text-sm);
+      font-weight: 800;
+    }
+
+    .card-link::after { content: '→'; transition: transform var(--transition); }
+    .category-card:hover .card-link::after { transform: translateX(5px); }
+
+    /* Services */
+    .services {
+      padding-block: clamp(var(--space-20), 11vw, var(--space-32));
+      background:
+        linear-gradient(180deg, transparent, rgba(255,253,248,0.48) 18%, rgba(240,231,216,0.72) 52%, transparent);
+    }
+
+    .service-stack { display: grid; gap: clamp(var(--space-16), 9vw, var(--space-24)); margin-top: var(--space-16); }
+
+    .service-row {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.86fr);
+      gap: clamp(var(--space-8), 7vw, var(--space-20));
+      align-items: center;
+    }
+
+    .service-row.reverse { grid-template-columns: minmax(0, 0.86fr) minmax(0, 0.9fr); }
+    .service-row.reverse .service-media { order: 2; }
+
+    .service-media {
+      position: relative;
+      min-height: 560px;
+      overflow: hidden;
+      border-radius: var(--radius-xxl);
+      box-shadow: var(--shadow-drama);
+      isolation: isolate;
+    }
+
+    .service-media img { width: 100%; height: 100%; min-height: inherit; object-fit: cover; filter: saturate(0.88) sepia(0.04); transition: transform 1200ms var(--ease), filter var(--transition); }
+    .service-media:hover img { transform: scale(1.06); filter: saturate(1.03); }
+
+    .service-media::after {
+      content: '';
+      position: absolute;
+      inset: var(--space-5);
+      border: 1px solid rgba(255,253,248,0.54);
+      border-radius: calc(var(--radius-xxl) - var(--space-3));
+      pointer-events: none;
+    }
+
+    .media-caption {
+      position: absolute;
+      left: var(--space-8);
+      bottom: var(--space-8);
+      max-width: 22rem;
+      padding: var(--space-4) var(--space-5);
+      border: 1px solid rgba(255,253,248,0.46);
+      border-radius: var(--radius-lg);
+      color: var(--inverse);
+      background: rgba(17, 61, 44, 0.54);
+      box-shadow: var(--shadow-lift);
+      backdrop-filter: blur(16px);
+      transition: transform var(--transition), background var(--transition);
+    }
+
+    .service-media:hover .media-caption { transform: translateY(-6px); background: rgba(17, 61, 44, 0.68); }
+    .media-caption strong { display: block; font-family: var(--font-display); font-size: var(--text-lg); line-height: 1.1; }
+    .media-caption span { display: block; margin-top: var(--space-2); color: rgba(255,253,248,0.75); font-size: var(--text-xs); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    .service-content h3 {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+    }
+
+    .service-content > p { margin-top: var(--space-5); color: var(--muted); }
+
+    .accordion { display: grid; gap: var(--space-3); margin-top: var(--space-8); }
+
+    .ritual {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: rgba(255,253,248,0.56);
+      box-shadow: 0 1px 2px rgba(44,35,24,0.035);
+      overflow: hidden;
+      transition: border-color var(--transition), background var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+
+    .ritual:hover { transform: translateY(-3px); border-color: rgba(185,147,45,0.35); box-shadow: var(--shadow-soft); }
+    .ritual[open] { background: rgba(255,253,248,0.82); border-color: rgba(185,147,45,0.42); }
+
+    .ritual summary {
+      position: relative;
+      padding: var(--space-5) var(--space-12) var(--space-5) var(--space-5);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .ritual summary::after {
+      content: '+';
+      position: absolute;
+      right: var(--space-5);
+      top: 50%;
+      width: 1.8rem;
+      height: 1.8rem;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--forest);
+      background: rgba(185,147,45,0.12);
+      transform: translateY(-50%) rotate(0deg);
+      transition: transform var(--transition), background var(--transition);
+    }
+
+    .ritual[open] summary::after { transform: translateY(-50%) rotate(45deg); background: rgba(185,147,45,0.22); }
+    .ritual p { padding: 0 var(--space-5) var(--space-5); color: var(--muted); font-size: var(--text-sm); }
+
+    /* Membership */
+    .membership {
+      position: relative;
+      padding-block: clamp(var(--space-20), 10vw, var(--space-32));
+      color: var(--inverse);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 85% 0%, rgba(229,202,131,0.23), transparent 24rem),
+        linear-gradient(135deg, var(--forest-deep), #123c2b 58%, #0b2119);
+    }
+
+    .membership::before {
+      content: '';
+      position: absolute;
+      inset: var(--space-6);
+      border: 1px solid rgba(255,253,248,0.10);
+      border-radius: var(--radius-xxl);
+      pointer-events: none;
+    }
+
+    .membership .container { position: relative; }
+    .membership .eyebrow, .membership .section-copy { color: rgba(255,253,248,0.74); }
+    .membership .eyebrow::before { background: linear-gradient(90deg, var(--brass-2), transparent); }
+
+    .membership-intro { display: grid; justify-items: center; text-align: center; }
+    .membership-intro .section-heading { max-width: 920px; }
+
+    .membership-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-5);
+      margin-top: var(--space-12);
+    }
+
+    .tier {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .tier input { position: absolute; opacity: 0; pointer-events: none; }
+
+    .tier-card {
+      min-height: 100%;
+      padding: var(--space-8);
+      border: 1px solid rgba(255,253,248,0.16);
+      border-radius: var(--radius-xl);
+      background: rgba(255,253,248,0.07);
+      box-shadow: 0 22px 70px rgba(0,0,0,0.18);
+      backdrop-filter: blur(14px);
+      transform: translateY(0);
+      transition: transform 520ms var(--ease), background var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .tier:hover .tier-card, .tier input:checked + .tier-card { transform: translateY(-10px); background: rgba(255,253,248,0.13); border-color: rgba(229,202,131,0.62); box-shadow: 0 34px 90px rgba(0,0,0,0.28); }
+    .tier input:checked + .tier-card::after {
+      content: 'Selected';
+      position: absolute;
+      right: var(--space-6);
+      top: var(--space-6);
+      padding: var(--space-1) var(--space-3);
+      border: 1px solid rgba(229,202,131,0.54);
+      border-radius: var(--radius-full);
+      color: var(--brass-2);
+      font-size: var(--text-xs);
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .tier-label { color: var(--brass-2); font-size: var(--text-xs); font-weight: 850; letter-spacing: 0.16em; text-transform: uppercase; }
+    .tier-card h3 { margin-top: var(--space-5); font-family: var(--font-display); font-size: var(--text-xl); font-weight: 600; line-height: 1; letter-spacing: -0.035em; }
+    .price { margin-top: var(--space-4); font-family: var(--font-display); font-size: var(--text-2xl); line-height: 1; }
+    .price span { color: rgba(255,253,248,0.62); font-family: var(--font-body); font-size: var(--text-sm); font-weight: 600; }
+    .tier-features { display: grid; gap: var(--space-3); margin-top: var(--space-8); color: rgba(255,253,248,0.76); list-style: none; font-size: var(--text-sm); }
+    .tier-features li { display: flex; gap: var(--space-3); }
+    .tier-features li::before { content: '—'; color: var(--brass-2); }
+
+    /* About / editorial photo band */
+    .about {
+      padding-block: clamp(var(--space-20), 10vw, var(--space-32));
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(var(--space-8), 8vw, var(--space-20));
+    }
+
+    .moodboard {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      grid-template-rows: 220px 300px;
+      gap: var(--space-4);
+    }
+
+    .moodboard img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lift);
+      filter: saturate(0.9) sepia(0.04);
+      transition: transform var(--transition), filter var(--transition), box-shadow var(--transition);
+    }
+
+    .moodboard img:hover { transform: translateY(-8px) scale(1.02); filter: saturate(1.05); box-shadow: var(--shadow-drama); }
+    .moodboard img:nth-child(2) { grid-row: span 2; border-radius: var(--radius-xxl); }
+    .moodboard img:nth-child(3) { border-radius: var(--radius-lg); }
+
+    /* Apps Ecosystem Section */
+    .apps {
+      padding-block: var(--space-24);
+      background: linear-gradient(135deg, var(--cream-50) 0%, rgba(17, 61, 44, 0.04) 100%);
+      border-top: 1px solid var(--border);
+    }
+
+    .apps-header {
+      text-align: center;
+      margin-bottom: var(--space-20);
+    }
+
+    .apps-header .section-heading { color: var(--forest); margin-bottom: var(--space-6); }
+    .apps-header .section-copy { max-width: 600px; margin: 0 auto; color: var(--muted); }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--space-12);
+      margin-top: var(--space-16);
+    }
+
+    .app-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+      padding: var(--space-16);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      text-decoration: none;
+      color: var(--text);
+      transition: all var(--transition);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .app-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--brass);
+      box-shadow: var(--shadow-lift);
+      background: var(--cream-100);
+    }
+
+    .app-icon {
+      font-size: 2.5rem;
+      line-height: 1;
+    }
+
+    .app-name {
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      font-weight: 600;
+      color: var(--forest);
+    }
+
+    .app-description {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      flex-grow: 1;
+      line-height: 1.6;
+    }
+
+    .app-cta {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--brass);
+      transition: transform var(--transition);
+      display: inline-block;
+    }
+
+    .app-card:hover .app-cta {
+      transform: translateX(4px);
+    }
+
+    @media (max-width: 680px) {
+      .apps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Footer */
+    .site-footer {
+      padding-block: var(--space-20) var(--space-10);
+      background: var(--surface);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.7fr 0.82fr 1.15fr;
+      gap: var(--space-10);
+      align-items: start;
+      padding-bottom: var(--space-16);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-brand p { max-width: 350px; margin-top: var(--space-5); color: var(--muted); font-size: var(--text-sm); }
+    .footer-column h3, .newsletter h3 { margin-bottom: var(--space-5); font-size: var(--text-xs); font-weight: 850; letter-spacing: 0.16em; text-transform: uppercase; }
+    .footer-column ul { display: grid; gap: var(--space-3); color: var(--muted); list-style: none; font-size: var(--text-sm); }
+    .footer-column a { transition: color var(--transition), transform var(--transition); }
+    .footer-column a:hover { color: var(--forest); transform: translateX(3px); }
+    address { font-style: normal; }
+
+    .newsletter p { margin-bottom: var(--space-5); color: var(--muted); font-size: var(--text-sm); }
+
+    .newsletter-form {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-full);
+      background: var(--bg);
+      transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+    }
+
+    .newsletter-form:focus-within { border-color: rgba(185,147,45,0.5); box-shadow: var(--shadow-soft); transform: translateY(-2px); }
+    .newsletter-form label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+    .newsletter-form input { min-width: 0; flex: 1; border: 0; outline: 0; background: transparent; padding-inline: var(--space-4); color: var(--text); }
+    .newsletter-form input::placeholder { color: var(--taupe); }
+    .newsletter-form button { border: 0; cursor: pointer; }
+
+    .footer-bottom { display: flex; justify-content: space-between; gap: var(--space-6); padding-top: var(--space-8); color: var(--faint); font-size: var(--text-xs); }
+    .footer-bottom a { transition: color var(--transition); }
+    .footer-bottom a:hover { color: var(--forest); }
+
+    @media (max-width: 1040px) {
+      .nav-links, .nav-cta-desktop { display: none; }
+      .mobile-nav { display: block; }
+      .hero-grid, .section-top, .service-row, .service-row.reverse, .about-grid, .footer-grid { grid-template-columns: 1fr; }
+      .service-row.reverse .service-media { order: 0; }
+      .hero-gallery { min-height: 620px; }
+      .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .category-card:nth-child(1) { grid-row: auto; min-height: 390px; }
+      .membership-grid { grid-template-columns: 1fr; }
+      .tier:hover .tier-card, .tier input:checked + .tier-card { transform: translateY(-4px); }
+    }
+
+    @media (max-width: 680px) {
+      .container { width: min(calc(100% - var(--space-6)), var(--content-wide)); }
+      .nav { min-height: 4.4rem; }
+      .brand { font-size: 1.25rem; }
+      .brand-mark { width: 2rem; height: 2rem; }
+      .hero { min-height: auto; padding-block: var(--space-16) var(--space-20); }
+      .hero h1 { font-size: clamp(3.35rem, 19vw, 5.4rem); }
+      .hero h1 em { transform: translateX(0); }
+      .hero-actions, .footer-bottom { flex-direction: column; align-items: stretch; }
+      .btn { width: 100%; }
+      .hero-proof { gap: var(--space-2); }
+      .hero-proof li { width: 100%; text-align: center; }
+      .hero-gallery { min-height: 520px; margin-top: var(--space-8); }
+      .photo-frame.main { inset: 0 0 5% 0; border-radius: var(--radius-xxl); }
+      .photo-frame.side { width: 47%; height: 28%; bottom: 0; left: 2%; }
+      .photo-frame.detail { width: 46%; height: 24%; top: auto; right: 2%; bottom: 9%; }
+      .gallery-tag { left: var(--space-4); right: var(--space-4); bottom: var(--space-5); min-width: 0; }
+      .scroll-cue { display: none; }
+      .category-grid { grid-template-columns: 1fr; }
+      .category-card, .category-card:nth-child(1) { min-height: 420px; padding: var(--space-6); }
+      .service-media { min-height: 430px; border-radius: var(--radius-xl); }
+      .media-caption { left: var(--space-5); right: var(--space-5); bottom: var(--space-5); }
+      .moodboard { grid-template-columns: 1fr; grid-template-rows: repeat(3, 280px); }
+      .moodboard img:nth-child(2) { grid-row: auto; }
+      .newsletter-form { flex-direction: column; align-items: stretch; border-radius: var(--radius-lg); padding: var(--space-3); }
+      .newsletter-form input, .newsletter-form button { min-height: 3.1rem; }
+    }
+
+    @supports not (animation-timeline: view()) {
+      .reveal { animation: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+      .ticker { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" aria-label="Site header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Your Pets home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Your Pets</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#shop">Shop</a>
+        <a href="#services">Services</a>
+        <a href="#membership">Membership</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-ghost nav-cta-desktop" href="#contact">Book a Visit</a>
+        <details class="mobile-nav">
+          <summary class="mobile-nav-toggle">
+            <span class="menu-label">Menu</span>
+            <span class="menu-lines" aria-hidden="true"></span>
+          </summary>
+          <nav class="mobile-nav-panel" aria-label="Mobile navigation">
+            <a href="#shop">Shop</a>
+            <a href="#services">Services</a>
+            <a href="#membership">Membership</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <a class="btn btn-primary" href="#contact">Book a Visit</a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">High-end pet provisions</p>
+          <h1 id="hero-title">Care, edited <em>beautifully.</em></h1>
+          <p class="hero-subhead">A private pet boutique for nutrition, grooming, furniture, and accessories that feel as considered as the rest of your home.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#shop">Explore the Boutique</a>
+            <a class="btn btn-ghost" href="#services">See the Rituals</a>
+          </div>
+          <ul class="hero-proof" aria-label="Boutique highlights">
+            <li>Low-stress grooming</li>
+            <li>Ingredient-led pantry</li>
+            <li>Interior-grade goods</li>
+          </ul>
+        </div>
+
+        <div class="hero-gallery" aria-label="Editorial photos of pets and boutique care">
+          <figure class="photo-frame main">
+            <img src="https://images.unsplash.com/photo-1570653190341-c6b477607a2c?auto=format&fit=crop&w=1400&q=85" alt="A woman relaxing beside a white dog in a warm interior" fetchpriority="high" />
+          </figure>
+          <figure class="photo-frame side">
+            <img src="https://images.unsplash.com/photo-1612940960267-4549a58fb257?auto=format&fit=crop&w=900&q=85" alt="A brown and white corgi puppy in soft natural light" />
+          </figure>
+          <figure class="photo-frame detail">
+            <img src="https://images.unsplash.com/photo-1647068579297-37fee8561a58?auto=format&fit=crop&w=900&q=85" alt="A refined pet-themed accessory photographed as a luxury object" />
+          </figure>
+          <div class="gallery-tag">
+            <strong>No cartoon paws. No clutter.</strong>
+            <span>Real texture, real warmth, quiet polish.</span>
+          </div>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#shop">Discover</a>
+    </section>
+
+    <div class="atelier-strip" aria-label="Boutique values">
+      <div class="ticker" aria-hidden="true">
+        <span>Small-batch nutrition</span><span>Botanical grooming</span><span>Ceramic feeding objects</span><span>Cashmere travel blankets</span><span>Private appointments</span><span>Quiet expertise</span>
+        <span>Small-batch nutrition</span><span>Botanical grooming</span><span>Ceramic feeding objects</span><span>Cashmere travel blankets</span><span>Private appointments</span><span>Quiet expertise</span>
+      </div>
+    </div>
+
+    <section class="categories reveal" id="shop" aria-labelledby="categories-title">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <p class="eyebrow">Featured categories</p>
+            <h2 class="section-heading" id="categories-title">The edit your pet would make if they had better taste than you.</h2>
+          </div>
+          <p class="section-copy">Every object has to earn the shelf: better ingredients, better materials, and a quieter presence in your rooms.</p>
+        </div>
+
+        <div class="category-grid">
+          <article class="category-card">
+            <img src="https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?auto=format&fit=crop&w=1200&q=85" alt="A dog relaxing in soft bedding" loading="lazy" decoding="async" />
+            <p class="category-kicker">01 · Nutrition</p>
+            <h3>Pantry without the guessing.</h3>
+            <p>Small-batch meals, functional treats, supplements, and feeding pieces matched to age, appetite, and temperament.</p>
+            <a class="card-link" href="#contact">Consult the bar</a>
+          </article>
+
+          <article class="category-card">
+            <img src="https://images.unsplash.com/photo-1570653190404-6f1ccf9261f0?auto=format&fit=crop&w=1000&q=85" alt="A calm grooming moment with a dog" loading="lazy" decoding="async" />
+            <p class="category-kicker">02 · Grooming</p>
+            <h3>Scentless, soft, sensitive.</h3>
+            <p>Brushes, balms, low-fragrance wash rituals, and coat care for animals who notice everything.</p>
+            <a class="card-link" href="#services">Enter the lounge</a>
+          </article>
+
+          <article class="category-card">
+            <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=1000&q=85" alt="A golden dog in warm natural light" loading="lazy" decoding="async" />
+            <p class="category-kicker">03 · Furniture</p>
+            <h3>Pieces that belong in the room.</h3>
+            <p>Loungers, beds, steps, and feeding stations in upholstery-grade textiles, woods, and stoneware.</p>
+            <a class="card-link" href="#contact">Book styling</a>
+          </article>
+
+          <article class="category-card">
+            <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=1000&q=85" alt="A cat portrait with bright eyes" loading="lazy" decoding="async" />
+            <p class="category-kicker">04 · Accessories</p>
+            <h3>Daily objects with a softer hand.</h3>
+            <p>Italian leather leads, discreet carriers, brushed hardware, and travel layers for refined city days.</p>
+            <a class="card-link" href="#contact">View the edit</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <p class="eyebrow">Signature services</p>
+        <h2 class="section-heading" id="services-title">The appointment should feel as cared for as the animal.</h2>
+        <p class="section-copy">Micro-rituals, private pacing, and notes that follow your pet from visit to visit.</p>
+
+        <div class="service-stack">
+          <article class="service-row reveal">
+            <figure class="service-media">
+              <img src="https://images.unsplash.com/photo-1570653190404-6f1ccf9261f0?auto=format&fit=crop&w=1400&q=85" alt="A woman gently holding a dog's face during a grooming appointment" loading="lazy" decoding="async" />
+              <figcaption class="media-caption"><strong>Private grooming lounge</strong><span>50–110 minutes · one pet at a time</span></figcaption>
+            </figure>
+            <div class="service-content">
+              <h3>Grooming that respects nervous systems.</h3>
+              <p>The lounge removes the hard parts: harsh fragrance, bright noise, rushed drying, and strangers moving too quickly. Each visit is paced around coat, temperament, and trust.</p>
+              <div class="accordion">
+                <details class="ritual" open>
+                  <summary>Before the bath</summary>
+                  <p>We record coat condition, handling preferences, allergies, and the places your pet would rather not be touched.</p>
+                </details>
+                <details class="ritual">
+                  <summary>During the ritual</summary>
+                  <p>Warm towels, botanicals, rest breaks, and low-scent formulas keep the appointment grounded and humane.</p>
+                </details>
+                <details class="ritual">
+                  <summary>Aftercare note</summary>
+                  <p>You leave with a coat card: what changed, what worked, and what to do at home until the next visit.</p>
+                </details>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-row reverse reveal">
+            <figure class="service-media">
+              <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1400&q=85" alt="Three dogs together in warm natural light" loading="lazy" decoding="async" />
+              <figcaption class="media-caption"><strong>Nutrition bar</strong><span>First consultation complimentary</span></figcaption>
+            </figure>
+            <div class="service-content">
+              <h3>Bowls composed with evidence and instinct.</h3>
+              <p>We translate age, appetite, allergies, energy, training cadence, and travel into a sustainable feeding ritual that does not become a second job.</p>
+              <div class="accordion">
+                <details class="ritual" open>
+                  <summary>Pantry audit</summary>
+                  <p>We simplify what you already own, identify gaps, and remove products that are doing more marketing than work.</p>
+                </details>
+                <details class="ritual">
+                  <summary>Rotation plan</summary>
+                  <p>Treats, proteins, supplements, and enrichment are organized by digestion, coat, focus, and reward value.</p>
+                </details>
+                <details class="ritual">
+                  <summary>Monthly tuning</summary>
+                  <p>Your plan adjusts as your pet grows, heals, travels, slows down, or simply gets bored.</p>
+                </details>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="membership" id="membership" aria-labelledby="membership-title">
+      <div class="container">
+        <div class="membership-intro">
+          <p class="eyebrow">Membership</p>
+          <h2 class="section-heading" id="membership-title">Care that remembers the details before you have to.</h2>
+          <p class="section-copy">Click a tier. The card reacts because the site should feel alive in your hands.</p>
+        </div>
+
+        <div class="membership-grid" aria-label="Membership tiers">
+          <label class="tier">
+            <input type="radio" name="tier" />
+            <article class="tier-card">
+              <p class="tier-label">Essential</p>
+              <h3>Pantry Edit</h3>
+              <p class="price">$48 <span>/ month</span></p>
+              <ul class="tier-features">
+                <li>Monthly nutrition review</li>
+                <li>Priority restock holds</li>
+                <li>Seasonal treat pairing</li>
+              </ul>
+            </article>
+          </label>
+
+          <label class="tier">
+            <input type="radio" name="tier" checked />
+            <article class="tier-card">
+              <p class="tier-label">Signature</p>
+              <h3>Ritual Club</h3>
+              <p class="price">$128 <span>/ month</span></p>
+              <ul class="tier-features">
+                <li>Quarterly grooming lounge credit</li>
+                <li>Tailored pantry and supplement plan</li>
+                <li>First access to furniture drops</li>
+              </ul>
+            </article>
+          </label>
+
+          <label class="tier">
+            <input type="radio" name="tier" />
+            <article class="tier-card">
+              <p class="tier-label">Private</p>
+              <h3>House Account</h3>
+              <p class="price">Bespoke</p>
+              <ul class="tier-features">
+                <li>In-home fitting and styling</li>
+                <li>Standing grooming appointments</li>
+                <li>Concierge gifting and travel kits</li>
+              </ul>
+            </article>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="about-copy reveal">
+          <p class="eyebrow">About the boutique</p>
+          <h2 class="section-heading" id="about-title">Less pet store. More private atelier for the life you share.</h2>
+          <p class="section-copy">Your Pets was built for owners who care about ingredient decks, material integrity, and emotional texture. We turn the overwhelming pet market into a slower, warmer, more beautiful experience.</p>
+        </div>
+        <div class="moodboard reveal" aria-label="Pet boutique moodboard">
+          <img src="https://images.unsplash.com/photo-1647068579297-37fee8561a58?auto=format&fit=crop&w=800&q=85" alt="A refined pet accessory photographed on fabric" loading="lazy" decoding="async" />
+          <img src="https://images.unsplash.com/photo-1570653190341-c6b477607a2c?auto=format&fit=crop&w=1000&q=85" alt="A white dog in a quiet, warm home interior" loading="lazy" decoding="async" />
+          <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=85" alt="A calm cat portrait in natural light" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Deployed Apps Section -->
+    <section class="apps" id="apps" aria-labelledby="apps-title">
+      <div class="container">
+        <div class="apps-header">
+          <h2 class="section-heading" id="apps-title">Our Ecosystem</h2>
+          <p class="section-copy">Explore our suite of tools built for pet owners who care about every detail.</p>
+        </div>
+        <div class="apps-grid">
+          <a href="https://your-pets-2026rc.vercel.app" class="app-card" target="_blank" rel="noopener noreferrer" aria-label="Your Pets Boutique app">
+            <div class="app-icon">🐾</div>
+            <h3 class="app-name">Your Pets Boutique</h3>
+            <p class="app-description">Curated nutrition, grooming rituals, furniture & membership care for discerning pet owners.</p>
+            <span class="app-cta">Explore →</span>
+          </a>
+          <a href="https://pet-dashboard-2026rc.vercel.app" class="app-card" target="_blank" rel="noopener noreferrer" aria-label="Pet Health Dashboard app">
+            <div class="app-icon">💚</div>
+            <h3 class="app-name">Pet Health Dashboard</h3>
+            <p class="app-description">Real-time health tracking, vet records, nutrition insights & appointment management.</p>
+            <span class="app-cta">Access →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="Your Pets home"><span class="brand-mark" aria-hidden="true"></span><span>Your Pets</span></a>
+          <p>Luxury provisions, private grooming, and nutrition counsel for dogs and cats with particular people.</p>
+        </div>
+
+        <nav class="footer-column" aria-label="Footer navigation">
+          <h3>Navigate</h3>
+          <ul>
+            <li><a href="#shop">Shop</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#membership">Membership</a></li>
+            <li><a href="#about">About</a></li>
+          </ul>
+        </nav>
+
+        <address class="footer-column">
+          <h3>Visit</h3>
+          <ul>
+            <li>18 Linden Mews</li>
+            <li>Monday–Saturday, 10–6</li>
+            <li><a href="mailto:hello@yourpets.example">hello@yourpets.example</a></li>
+            <li><a href="tel:+12125550198">+1 212 555 0198</a></li>
+          </ul>
+        </address>
+
+        <div class="newsletter">
+          <h3>Newsletter</h3>
+          <p>Seasonal care notes, new atelier drops, and appointment releases. Quietly sent.</p>
+          <form class="newsletter-form" action="#" method="post">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" placeholder="Email address" autocomplete="email" required />
+            <button class="btn btn-primary" type="submit">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Your Pets. Photography via Unsplash.</p>
+        <p><a href="#">Instagram</a> · <a href="#">Pinterest</a> · <a href="#">Journal</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

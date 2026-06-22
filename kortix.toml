@@ -1,0 +1,45 @@
+kortix_version = 1
+
+[project]
+name = "2026-RC"
+description = "A Machine project."
+
+[env]
+required = []
+optional = [ "ANTHROPIC_API_KEY", "OPENAI_API_KEY" ]
+
+[opencode]
+config_dir = ".kortix/opencode"
+
+[[triggers]]
+slug = "memory-reflector"
+name = "Memory reflector"
+type = "cron"
+agent = "memory-reflector"
+enabled = false
+cron = "0 0 3 * * *"
+timezone = "UTC"
+prompt = "Load the `kortix-memory` skill, then reflect on the last 24h of\nproject activity (git log, merged CRs). Update `.kortix/memory/` per\nthe rubric and open a single CR titled `memory: …`. Exit silently if\nnothing is worth changing.\n"
+
+[[connectors]]
+slug = "openai"
+provider = "pipedream"
+credential = "shared"
+app = "openai"
+account = "default"
+
+[[apps]]
+name = "Your Pets — Luxury Boutique"
+slug = "pets-luxury"
+description = "Curated nutrition, grooming rituals, furniture & membership care for discerning pet owners."
+framework = "eleventy"
+source = { type = "git", repo = "https://github.com/rossman22590/2026-rc", branch = "main", root = "." }
+icon = "🐾"
+
+[[apps]]
+name = "Pet Health Dashboard"
+slug = "pet-dashboard"
+description = "Real-time health tracking, vet records, nutrition insights & appointment management."
+framework = "eleventy"
+source = { type = "git", repo = "https://github.com/rossman22590/2026-rc", branch = "main", root = "." }
+icon = "💚"
